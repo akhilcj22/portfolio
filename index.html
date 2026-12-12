@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="loading">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,16 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<noscript><style>.loader{display:none}html.loading{overflow:auto}</style></noscript>
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="loader-inner">
+    <p class="mono loader-top">Portfolio &middot; 2026</p>
+    <h1 class="loader-name"><span>Akhil</span> <span>C J</span></h1>
+    <div class="loader-bar"><i id="lbar"></i></div>
+    <p class="mono loader-num"><span id="lnum">0</span>%</p>
+  </div>
+</div>
+
 
 <!-- Sky background: clouds drift with scroll -->
 <div class="sky" aria-hidden="true">
@@ -40,6 +50,7 @@
     <rect class="glass" x="84" y="40" width="14" height="10" rx="3"/><rect class="glass" x="102" y="40" width="14" height="10" rx="3"/>
     <circle class="hand" cx="14" cy="76" r="7"/><circle class="hand" cx="184" cy="88" r="7"/>
   </svg>
+  <img class="pose pose-float pose-img" data-src="assets/character/float.png" alt="" hidden>
   <svg class="pose pose-skate" viewBox="0 0 220 220">
     <rect class="board" x="30" y="184" width="160" height="12" rx="6"/>
     <circle class="wheel" cx="55" cy="204" r="9"/><circle class="wheel" cx="165" cy="204" r="9"/>
@@ -53,6 +64,7 @@
     <path class="hair" d="M92 56 Q94 30 118 32 Q142 32 140 58 Q128 44 112 46 Q100 46 92 56Z"/>
     <rect class="glass" x="104" y="56" width="14" height="10" rx="3"/><rect class="glass" x="122" y="56" width="14" height="10" rx="3"/>
   </svg>
+  <img class="pose pose-skate pose-img" data-src="assets/character/skate.png" alt="" hidden>
 </div>
 
 <header class="hero" id="top">
@@ -60,6 +72,7 @@
   <h1 class="bigname" aria-label="Akhil">AKHIL</h1>
 
   <!-- Chair stays in the hero; the person leaves it on first scroll -->
+  <img class="chair chair-img" data-src="assets/character/chair.png" alt="" hidden>
   <svg class="chair" viewBox="0 0 220 300" aria-hidden="true">
     <rect class="chair-fill" x="54" y="60" width="112" height="132" rx="30"/>
     <rect class="chair-fill" x="56" y="186" width="108" height="18" rx="9"/>
@@ -68,6 +81,7 @@
     <circle class="wheel" cx="46" cy="274" r="7"/><circle class="wheel" cx="174" cy="274" r="7"/><circle class="wheel" cx="110" cy="280" r="7"/>
     <rect class="chair-fill" x="40" y="146" width="18" height="9" rx="4"/><rect class="chair-fill" x="162" y="146" width="18" height="9" rx="4"/>
   </svg>
+  <img class="seated seated-img" data-src="assets/character/seated.png" alt="" hidden>
   <svg class="seated" id="seated" viewBox="0 0 220 300" aria-hidden="true">
     <g class="limb"><line x1="76" y1="110" x2="50" y2="140"/><line x1="50" y1="140" x2="56" y2="150"/></g>
     <g class="limb"><line x1="144" y1="110" x2="170" y2="140"/><line x1="170" y1="140" x2="164" y2="150"/></g>
@@ -87,8 +101,9 @@
 <main>
   <section class="about" id="about">
     <p class="eyebrow mono">About me</p>
-    <h2>A life behind<br>the <span class="soft">keyboard.</span></h2>
-    <p class="lede">I'm Akhil, a Python developer from Kerala who lives in Frappe and ERPNext. I build custom apps, DocTypes, server and client scripts, print formats, reports and REST integrations that take repetitive work off people's plates. When I'm not in the ERP, I build full-stack web apps and small developer tools.</p>
+    <h2>Software that<br>runs the <span class="soft">business.</span></h2>
+    <p class="lede">I turn messy business processes into software that quietly works.</p>
+    <p class="body-copy">I'm Akhil, a Python developer on ERPNext and Frappe. I build the custom apps, workflows, reports and APIs that help teams stop chasing spreadsheets and run on one system. Off the clock, I build tools I wish existed: a VS Code time tracker, and an AI that rebuilds print formats from a photo.</p>
     <a class="textlink mono" href="#work">See what I've built &darr;</a>
     <ul class="chips mono" aria-label="Tech stack">
       <li>Python</li><li>Frappe</li><li>ERPNext</li><li>Django</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>MySQL</li><li>Git</li>
@@ -98,35 +113,13 @@
   <section class="work" id="work">
     <div class="work-head">
       <h2>Selected work.</h2>
-      <p class="sub">From a VS Code timesheet extension to clinic software and a scooter rental platform.</p>
+      <p class="sub">Tap a project to see what it does, how it was built and what it's made of.</p>
     </div>
-    <div class="cards">
-      <a class="card" style="--r:-3deg" href="https://github.com/akhilcj22/dailydev-tracker" target="_blank" rel="noopener">
-        <div class="shot g1"><span>⏱</span></div>
-        <div class="meta"><small class="mono">VS Code extension</small><strong>DailyDev Tracker</strong><em>Track tasks and project time, export a timesheet.</em></div><b class="go">↗</b>
-      </a>
-      <a class="card" style="--r:2deg" href="https://sgms-frontend-three.vercel.app" target="_blank" rel="noopener">
-        <div class="shot g2"><span>▦</span></div>
-        <div class="meta"><small class="mono">React &middot; live demo</small><strong>SGMS</strong><em>React front end deployed on Vercel.</em></div><b class="go">↗</b>
-      </a>
-      <a class="card" style="--r:-1.5deg" href="https://github.com/akhilcj22/patient_task" target="_blank" rel="noopener">
-        <div class="shot g3"><span>✚</span></div>
-        <div class="meta"><small class="mono">Backend + React</small><strong>Clinic &amp; Patient App</strong><em>Clinic backend with a patient-facing front end.</em></div><b class="go">↗</b>
-      </a>
-      <a class="card" style="--r:3deg" href="https://github.com/akhilcj22/VoltRide---Electric-Scooter-Rental-System" target="_blank" rel="noopener">
-        <div class="shot g4"><span>⚡</span></div>
-        <div class="meta"><small class="mono">Django</small><strong>VoltRide</strong><em>Electric scooter rental system, full stack.</em></div><b class="go">↗</b>
-      </a>
-      <a class="card" style="--r:-2.5deg" href="https://github.com/akhilcj22/real-time-chat-app" target="_blank" rel="noopener">
-        <div class="shot g5"><span>✉</span></div>
-        <div class="meta"><small class="mono">Node &middot; Socket.io</small><strong>Real-Time Chat</strong><em>Live messaging web app.</em></div><b class="go">↗</b>
-      </a>
-      <a class="card" style="--r:1.5deg" href="https://github.com/akhilcj22/online-learning-platform" target="_blank" rel="noopener">
-        <div class="shot g6"><span>✎</span></div>
-        <div class="meta"><small class="mono">JavaScript</small><strong>Learning Platform</strong><em>Online courses platform.</em></div><b class="go">↗</b>
-      </a>
-    </div>
-    <a class="textlink mono" href="https://github.com/akhilcj22?tab=repositories" target="_blank" rel="noopener">All repositories on GitHub ↗</a>
+    <p class="group-label mono">Highlights</p>
+    <div class="cards featured-row" id="cards-featured"></div>
+    <p class="group-label narrow mono">More projects</p>
+    <div class="cards rest-row" id="cards-rest"></div>
+    <noscript><p class="sub">Enable JavaScript to browse projects, or see <a class="textlink" href="https://github.com/akhilcj22">github.com/akhilcj22</a>.</p></noscript>
   </section>
 
   <section class="exp" id="experience">
@@ -165,7 +158,7 @@
     <div class="stars" aria-hidden="true"></div>
     <i class="cloud dark d1" aria-hidden="true"></i><i class="cloud dark d2" aria-hidden="true"></i>
     <p class="eyebrow mono">Get in touch</p>
-    <h2>Let's build<br>something<span class="dot">.</span></h2>
+    <h2>Got an idea?<br>Let's ship it<span class="dot">.</span></h2>
     <div class="ground" aria-hidden="true"></div>
     <footer class="foot mono">
       <a href="mailto:akhilcj2226@gmail.com">akhilcj2226@gmail.com ↗</a>
@@ -176,6 +169,27 @@
     </footer>
   </section>
 </main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="m-title" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button class="m-close" data-close aria-label="Close project details">&times;</button>
+    <div class="m-gallery">
+      <div class="m-stage" id="m-stage"></div>
+      <div class="m-nav" id="m-nav"></div>
+    </div>
+    <div class="m-body">
+      <small class="mono" id="m-kicker"></small>
+      <h3 id="m-title"></h3>
+      <p class="m-desc" id="m-desc"></p>
+      <h4 class="mono">Highlights</h4>
+      <ul class="m-feat" id="m-feat"></ul>
+      <h4 class="mono">Tech stack</h4>
+      <ul class="chips mono" id="m-stack"></ul>
+      <div id="m-link"></div>
+    </div>
+  </div>
+</div>
 
 <script src="script.js"></script>
 </body>
