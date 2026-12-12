@@ -204,6 +204,20 @@
     probeImg.src = img.dataset.src;
   });
 
+  /* Standing-pose mode: used when only assets/character/stand.png exists */
+  let standMode = false;
+  Promise.all([probe('assets/character/seated.png'), probe('assets/character/stand.png')]).then(([seatedUrl, standUrl]) => {
+    if (seatedUrl || !standUrl) return;
+    standMode = true;
+    root.classList.add('stand-mode');
+    const hero = $('.stand-hero'), fly = $('.pose-stand');
+    hero.src = fly.src = standUrl; hero.hidden = fly.hidden = false;
+    seatedEls.push(hero);
+    Object.assign(stops[0], { s: 1.7 });                       // hero figure is bigger than the flyer
+    Object.assign(stops[stops.length - 1], { y: 66, s: 1.1, k: 1, r: 0 });
+    measure(); frame();
+  });
+
   /* ============================================================
      SCROLL: the character leaves the chair and follows the page
      ============================================================ */
@@ -245,14 +259,15 @@
   /* ============================================================
      LOADING SCREEN
      ============================================================ */
-  const loader = $('#loader'), lnum = $('#lnum'), lbar = $('#lbar');
+  const loader = $('#loader'), lnum = $('#lnum'), lbar = $('#lbar'), lstatus = $('#lstatus');
+  const STATUS = [[0, 'Initialising bench…'], [28, 'Loading DocTypes…'], [55, 'Compiling the UI…'], [82, 'Almost there…'], [100, 'Ready.']];
   const minTime = reduce ? 200 : 1700;
   const t0 = performance.now();
   let pageLoaded = document.readyState === 'complete', pct = 0, finished = false;
   addEventListener('load', () => { pageLoaded = true; measure(); frame(); });
 
   function startTyping() {
-    const typed = $('#typed'), msg = 'Wait till I leave the chair';
+    const typed = $('#typed'), msg = standMode ? "Scroll down, I'll tag along" : 'Wait till I leave the chair';
     if (reduce) { typed.textContent = msg; return; }
     let n = 0;
     const tick = () => { typed.textContent = msg.slice(0, ++n); if (n < msg.length) setTimeout(tick, 70); };
@@ -262,9 +277,11 @@
     if (finished) return; finished = true;
     loader.classList.add('done');
     root.classList.remove('loading');
+    root.classList.add('intro');
     measure(); frame();
     startTyping();
-    setTimeout(() => loader.remove(), 1200);
+    setTimeout(() => loader.remove(), 1400);
+    setTimeout(() => root.classList.remove('intro'), 2500);
   }
   function loaderStep() {
     const el = performance.now() - t0;
@@ -272,6 +289,8 @@
     pct = Math.min(target, pct + 1.6);
     lnum.textContent = Math.round(pct);
     lbar.style.transform = `scaleX(${pct / 100})`;
+    loader.style.setProperty('--p', pct + '%');
+    lstatus.textContent = [...STATUS].reverse().find(([at]) => pct >= at)[1];
     if (pct >= 100) return setTimeout(finishLoader, 250);
     requestAnimationFrame(loaderStep);
   }

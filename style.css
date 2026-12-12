@@ -142,22 +142,33 @@ img.chair,img.seated{aspect-ratio:220/300;object-fit:contain;height:auto}
 .flyer img.pose{object-fit:contain}
 img[hidden]{display:none}
 
-/* ---------- loading screen ---------- */
+/* ---------- loading screen (same sky as the hero, name fills up as it loads) ---------- */
 html.loading{overflow:hidden}
-.loader{position:fixed;inset:0;z-index:1000;background:var(--night1);color:#fff;display:grid;place-items:center;
-  transition:transform .95s cubic-bezier(.77,0,.18,1);will-change:transform}
-.loader.done{transform:translateY(-100%)}
-.loader::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:12vh;background:inherit;border-radius:50% 50% 0 0/100% 100% 0 0;transform:translateY(100%)}
-.loader-inner{width:min(88vw,720px);display:flex;flex-direction:column;gap:18px;transition:opacity .4s}
-.loader.done .loader-inner{opacity:0}
-.loader-top{color:rgba(255,255,255,.6)}
-.loader-name{font-weight:900;font-size:clamp(3.2rem,13vw,8.5rem);line-height:.9;letter-spacing:-.05em;display:flex;gap:.25em;flex-wrap:wrap}
-.loader-name span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
-.loader-name span+span{animation-delay:.12s;color:var(--accent)}
-@keyframes rise{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
-.loader-bar{height:3px;background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden}
-.loader-bar i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
-.loader-num{color:rgba(255,255,255,.75);align-self:flex-end}
+.loader{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;color:#1f2937;
+  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 60%,#f6f9fe 100%);
+  transition:opacity .8s ease .05s,visibility 0s linear .9s}
+.loader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader .cloud{animation:drift 9s ease-in-out infinite alternate}
+.l1{width:46vw;height:20vw;left:-10vw;top:58vh}
+.l2{width:38vw;height:16vw;right:-8vw;top:30vh;animation-delay:-3s!important}
+.l3{width:30vw;height:13vw;left:24vw;top:8vh;opacity:.8;animation-delay:-6s!important}
+@keyframes drift{from{transform:translateX(-4vw)}to{transform:translateX(5vw)}}
+.l-name{grid-area:1/1;color:transparent;-webkit-text-stroke:1.5px rgba(16,18,22,.38);
+  background-image:linear-gradient(to top,#101216 0,#101216 var(--p,0%),rgba(16,18,22,0) var(--p,0%));
+  -webkit-background-clip:text;background-clip:text}
+.loader.done .l-name{-webkit-text-stroke-width:0}
+.l-top{position:absolute;top:28px;left:5vw;color:#1f2937}
+.l-status{position:absolute;left:5vw;bottom:7vh;color:#1f2937;text-transform:none;font-size:.85rem;letter-spacing:.02em}
+.l-status::after{content:'▌';margin-left:3px;animation:blink 1s steps(2) infinite}
+.l-num{position:absolute;right:5vw;bottom:4.5vh;font-weight:900;font-size:clamp(3rem,9vw,7rem);letter-spacing:-.05em;line-height:.9;color:#101216}
+.l-num small{font-size:.35em;margin-left:.08em;color:var(--ink-soft);letter-spacing:0}
+.l-bar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(16,18,22,.08)}
+.l-bar i{display:block;height:100%;background:var(--accent);transform:scaleX(0);transform-origin:left}
+/* hero figure rises in once the loader is gone */
+html.intro .stand-hero{animation:pop .9s cubic-bezier(.2,.8,.2,1) .15s both}
+html.intro .chair,html.intro .seated{animation:fadeup .8s ease .15s both}
+@keyframes pop{from{opacity:0;transform:translateX(-50%) translateY(60px)}to{opacity:1;transform:translateX(-50%)}}
+@keyframes fadeup{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
 
 /* ---------- project cards ---------- */
 .group-label{max-width:1000px;margin:0 auto 6px;color:var(--ink-soft)}
@@ -217,4 +228,15 @@ html.modal-open{overflow:hidden}
   .m-stage{min-height:200px;aspect-ratio:16/10;flex:none}
   .m-body{padding:24px 20px 28px}
 }
-@media (prefers-reduced-motion:reduce){.loader,.modal-card,.modal-backdrop{transition:none}.loader-name span{animation:none}}
+@media (prefers-reduced-motion:reduce){.loader,.modal-card,.modal-backdrop{transition:none}.loader .cloud,.l-status::after{animation:none}html.intro .stand-hero,html.intro .chair,html.intro .seated{animation:none}}
+
+/* ---------- standing-pose mode (only stand.png supplied) ---------- */
+.stand-hero{position:absolute;left:50%;bottom:2vh;height:min(64vh,720px);width:auto;transform:translateX(-50%);z-index:3;
+  filter:drop-shadow(0 14px 22px rgba(20,40,90,.28));transition:opacity .25s}
+.stand-hero[hidden],.pose-stand[hidden]{display:none}
+.stand-mode .chair,.stand-mode .seated,.stand-mode .pose-float,.stand-mode .pose-skate{display:none!important}
+.stand-mode .flyer{height:min(37.6vh,424px);width:auto;aspect-ratio:542/1523;left:0;top:0}
+.stand-mode .flyer .pose-stand{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:1;filter:drop-shadow(0 10px 16px rgba(20,40,90,.25))}
+.stand-mode .flyer.skate .pose-stand{filter:drop-shadow(0 0 2px rgba(255,255,255,.9)) drop-shadow(0 0 14px rgba(160,200,255,.45))}
+.stand-mode .typed{z-index:4}
+@media (max-width:700px){.stand-mode .flyer{height:30vh}.stand-hero{height:58vh}}

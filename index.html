@@ -12,13 +12,13 @@
 </head>
 <body>
 <noscript><style>.loader{display:none}html.loading{overflow:auto}</style></noscript>
-<div class="loader" id="loader" role="status" aria-live="polite">
-  <div class="loader-inner">
-    <p class="mono loader-top">Portfolio &middot; 2026</p>
-    <h1 class="loader-name"><span>Akhil</span> <span>C J</span></h1>
-    <div class="loader-bar"><i id="lbar"></i></div>
-    <p class="mono loader-num"><span id="lnum">0</span>%</p>
-  </div>
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading portfolio">
+  <i class="cloud l1" aria-hidden="true"></i><i class="cloud l2" aria-hidden="true"></i><i class="cloud l3" aria-hidden="true"></i>
+  <p class="mono l-top">Portfolio &middot; 2026</p>
+  <div class="bigname l-name" aria-hidden="true">AKHIL</div>
+  <p class="mono l-status" id="lstatus">Initialising bench&hellip;</p>
+  <p class="l-num" aria-hidden="true"><span id="lnum">0</span><small>%</small></p>
+  <div class="l-bar" aria-hidden="true"><i id="lbar"></i></div>
 </div>
 
 
@@ -65,11 +65,13 @@
     <rect class="glass" x="104" y="56" width="14" height="10" rx="3"/><rect class="glass" x="122" y="56" width="14" height="10" rx="3"/>
   </svg>
   <img class="pose pose-skate pose-img" data-src="assets/character/skate.png" alt="" hidden>
+  <img class="pose pose-stand" alt="" hidden>
 </div>
 
 <header class="hero" id="top">
   <p class="typed mono" id="typed" aria-hidden="true"></p>
   <h1 class="bigname" aria-label="Akhil">AKHIL</h1>
+  <img class="stand-hero" alt="Illustration of Akhil" hidden>
 
   <!-- Chair stays in the hero; the person leaves it on first scroll -->
   <img class="chair chair-img" data-src="assets/character/chair.png" alt="" hidden>
