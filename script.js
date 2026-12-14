@@ -421,12 +421,12 @@
   themeBtn.addEventListener('click', () => {
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     withTransition(() => { root.dataset.theme = next; syncThemeUI(); });
-    save('akhil-theme', next);
+    save('akhil-theme-v2', next);
   });
   palList.addEventListener('click', (e) => {
     const b = e.target.closest('.pal-opt'); if (!b) return;
     withTransition(() => { root.dataset.palette = b.dataset.id; syncThemeUI(); });
-    save('akhil-palette', b.dataset.id);
+    save('akhil-palette-v2', b.dataset.id);
   });
   function setPal(open) {
     palBtn.setAttribute('aria-expanded', open);
@@ -496,30 +496,31 @@
   }
 
   async function startLoader() {
-    if (document.readyState !== 'complete') {
-      await new Promise(resolve => addEventListener('load', resolve, { once: true }));
-    }
+    const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+    const pageLoad = document.readyState === 'complete'
+      ? Promise.resolve()
+      : new Promise(resolve => addEventListener('load', resolve, { once: true }));
+
+    // Never let a slow or blocked third-party request keep the intro visible.
+    await Promise.race([pageLoad, wait(1200)]);
 
     const fontsReady = document.fonts?.ready || Promise.resolve();
-    const criticalAssetsReady = Promise.all([
-      Promise.resolve(fontsReady).catch(() => {}),
-      imageReady,
-    ]);
     await Promise.race([
-      criticalAssetsReady,
-      new Promise(resolve => setTimeout(resolve, 1800)),
+      Promise.all([
+        Promise.resolve(fontsReady).catch(() => {}),
+        imageReady,
+      ]),
+      wait(1400),
     ]);
 
-    const minimumVisibleTime = reduce ? 120 : 500;
+    const minimumVisibleTime = reduce ? 120 : 450;
     const elapsed = performance.now() - loaderStartedAt;
-    if (elapsed < minimumVisibleTime) {
-      await new Promise(resolve => setTimeout(resolve, minimumVisibleTime - elapsed));
-    }
+    if (elapsed < minimumVisibleTime) await wait(minimumVisibleTime - elapsed);
 
-    loader.style.setProperty('--p', '100%');
-    lbar.style.transform = 'scaleX(1)';
-    lstatus.textContent = 'Ready.';
-    await new Promise(resolve => setTimeout(resolve, reduce ? 0 : 180));
+    if (lbar) lbar.style.transform = 'scaleX(1)';
+    if (loader) loader.style.setProperty('--p', '100%');
+    if (lstatus) lstatus.textContent = 'Ready.';
+    await wait(reduce ? 0 : 160);
     finishLoader();
   }
 
