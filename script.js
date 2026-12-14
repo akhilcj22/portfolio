@@ -471,16 +471,18 @@
   const tickClock = () => { clock.textContent = 'Kerala, India · ' + new Date().toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit' }) + ' IST'; };
 
   /* ============================================================
-     LOADING SCREEN (shorter on repeat visits in the same session)
+     LOADING SCREEN
+     Wait for the page load event and the most important first-paint
+     assets. The bar completes only when those checks have finished;
+     it no longer displays a simulated percentage.
      ============================================================ */
-  const loader = $('#loader'), lnum = $('#lnum'), lbar = $('#lbar'), lstatus = $('#lstatus');
-  const STATUS = [[0, 'Initialising bench…'], [28, 'Loading DocTypes…'], [55, 'Compiling the UI…'], [82, 'Almost there…'], [100, 'Ready.']];
-  let seen = false;
-  try { seen = sessionStorage.getItem('seen') === '1'; sessionStorage.setItem('seen', '1'); } catch {}
-  const minTime = reduce ? 150 : seen ? 350 : 1300;
-  const t0 = performance.now();
-  let pageLoaded = document.readyState === 'complete', pct = 0, finished = false;
-  addEventListener('load', () => { pageLoaded = true; });
+  const loader = $('#loader'), lbar = $('#lbar'), lstatus = $('#lstatus');
+  const loaderStartedAt = performance.now();
+  const flyerImage = $('#flyer-img');
+  const imageReady = flyerImage && typeof flyerImage.decode === 'function'
+    ? flyerImage.decode().catch(() => {})
+    : Promise.resolve();
+  let finished = false;
 
   function finishLoader() {
     if (finished) return; finished = true;
@@ -492,24 +494,40 @@
     setTimeout(() => loader.remove(), 1000);
     setTimeout(() => root.classList.remove('intro'), 2600);
   }
-  function loaderStep() {
-    const el = performance.now() - t0;
-    const target = pageLoaded && el > minTime ? 100 : Math.min(92, (el / minTime) * 92);
-    pct = Math.min(target, pct + (seen ? 4 : 2.2));
-    lnum.textContent = Math.round(pct);
-    lbar.style.transform = `scaleX(${pct / 100})`;
-    loader.style.setProperty('--p', pct + '%');
-    lstatus.textContent = [...STATUS].reverse().find(([at]) => pct >= at)[1];
-    if (pct >= 100) return setTimeout(finishLoader, 200);
-    requestAnimationFrame(loaderStep);
+
+  async function startLoader() {
+    if (document.readyState !== 'complete') {
+      await new Promise(resolve => addEventListener('load', resolve, { once: true }));
+    }
+
+    const fontsReady = document.fonts?.ready || Promise.resolve();
+    const criticalAssetsReady = Promise.all([
+      Promise.resolve(fontsReady).catch(() => {}),
+      imageReady,
+    ]);
+    await Promise.race([
+      criticalAssetsReady,
+      new Promise(resolve => setTimeout(resolve, 1800)),
+    ]);
+
+    const minimumVisibleTime = reduce ? 120 : 500;
+    const elapsed = performance.now() - loaderStartedAt;
+    if (elapsed < minimumVisibleTime) {
+      await new Promise(resolve => setTimeout(resolve, minimumVisibleTime - elapsed));
+    }
+
+    loader.style.setProperty('--p', '100%');
+    lbar.style.transform = 'scaleX(1)';
+    lstatus.textContent = 'Ready.';
+    await new Promise(resolve => setTimeout(resolve, reduce ? 0 : 180));
+    finishLoader();
   }
 
   /* ---------- init ---------- */
   renderProjects();
   initReveals();
   measure(); kick();
-  loaderStep();
-  setTimeout(finishLoader, 6000); // safety net
+  startLoader();
   tickClock(); setInterval(tickClock, 30000);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { measure(); kick(); });
   if ('ResizeObserver' in window) new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(() => { measure(); kick(); }, 150); }).observe(document.body);
