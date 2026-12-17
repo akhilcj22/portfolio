@@ -2,8 +2,6 @@
 
 A responsive, single-page portfolio showcasing my software development work, technical skills, experience, education, and contact details.
 
-**Live site:** [Open the portfolio](https://akhilcj22.github.io/portfolio/) <!-- Update this URL if the site is hosted elsewhere. -->
-
 ## Overview
 
 The site is built with plain HTML, CSS, and JavaScript. It has no frontend framework or build step.
